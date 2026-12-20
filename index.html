@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>For Hrushithaa</title>
+  <meta name="description" content="A little universe, made for one." />
+  <meta name="theme-color" content="#12040d" />
+  <meta property="og:title" content="For Hrushithaa ♥" />
+  <meta property="og:description" content="A little universe, made for one." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B9%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="locked">
+  <canvas id="gl"></canvas>
+  <div class="grain"></div>
+
+  <!-- ── The gate: a wax-sealed envelope ── -->
+  <div id="gate">
+    <div class="gate-inner">
+      <p class="eyebrow" id="greet">&nbsp;</p>
+      <h1 class="script gate-title">for you</h1>
+      <button id="seal" aria-label="Open your gift" disabled>
+        <span class="seal-ring"></span>
+        <span class="seal-face"><span class="script">H</span></span>
+      </button>
+      <p class="hint" id="gateHint">preparing something…</p>
+      <p class="tiny">sound on, if you can ♪</p>
+    </div>
+  </div>
+
+  <!-- ── HUD ── -->
+  <button id="music" class="hud-btn" aria-label="Toggle music" title="Music">
+    <span class="bars"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div id="progress"><span></span></div>
+
+  <main id="story">
+    <div id="chapters"></div>
+
+    <!-- Loves me / loves me not -->
+    <section class="panel" data-shape="sky" id="petals">
+      <div class="panel-head reveal">
+        <p class="eyebrow">a very scientific experiment</p>
+        <h2 class="script">he loves me, he loves me not…</h2>
+        <p class="lede">Pluck the petals, one by one. Each one is hiding a reason.</p>
+      </div>
+      <div class="flower-wrap reveal">
+        <svg id="flower" viewBox="0 0 300 300" aria-label="A flower with petals to pluck">
+          <defs>
+            <radialGradient id="pg" cx="50%" cy="85%" r="90%">
+              <stop offset="0%" stop-color="#ff4d8d" />
+              <stop offset="55%" stop-color="#ff9cbd" />
+              <stop offset="100%" stop-color="#ffe3ec" />
+            </radialGradient>
+            <radialGradient id="cg" cx="40%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#ffe7b8" />
+              <stop offset="100%" stop-color="#f0a04b" />
+            </radialGradient>
+          </defs>
+          <g id="petalGroup"></g>
+          <g id="flowerCenter">
+            <circle cx="150" cy="150" r="30" fill="url(#cg)" />
+            <path id="centerHeart" d="M150 166 C 130 152, 132 136, 142 136 C 147 136, 150 140, 150 143 C 150 140, 153 136, 158 136 C 168 136, 170 152, 150 166 Z" fill="#ff2e6e" />
+          </g>
+        </svg>
+        <div class="reason-card glass">
+          <p class="count" id="petalCount">13 petals left</p>
+          <p class="verdict script" id="verdict">tap a petal</p>
+          <p class="reason" id="reason">&nbsp;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open when… -->
+    <section class="panel" data-shape="sky" id="letters">
+      <div class="panel-head reveal">
+        <p class="eyebrow">sealed with love</p>
+        <h2 class="script">open when…</h2>
+        <p class="lede">Little letters for whatever kind of day you're having.</p>
+      </div>
+      <div class="envelopes" id="envelopes"></div>
+    </section>
+
+    <!-- Our story -->
+    <section class="panel" data-shape="sky" id="storyline">
+      <div class="panel-head reveal">
+        <p class="eyebrow">so far</p>
+        <h2 class="script">our little story</h2>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- Countdown -->
+    <section class="panel" data-shape="sky" id="countdown">
+      <div class="panel-head reveal">
+        <p class="eyebrow">counting down to</p>
+        <h2 class="script">forever</h2>
+      </div>
+      <div class="clock reveal" id="clock"></div>
+      <p class="lede reveal" id="clockNote"></p>
+    </section>
+
+    <!-- Finale -->
+    <section class="panel finale" data-shape="heart" id="finale">
+      <div class="finale-ask">
+        <p class="eyebrow reveal">one last thing</p>
+        <h2 class="script reveal">hold my heart</h2>
+        <p class="lede reveal">Press and hold, and don't let go.</p>
+        <button id="hold" class="hold reveal" aria-label="Press and hold">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" /><circle class="ring" cx="50" cy="50" r="46" pathLength="1" /></svg>
+          <span>♥</span>
+        </button>
+      </div>
+      <div class="finale-msg">
+        <p class="eyebrow">for</p>
+        <h2 class="script" id="finaleName"></h2>
+        <p class="lede" id="finaleMsg"></p>
+        <p class="sign script" id="finaleSign"></p>
+      </div>
+    </section>
+
+    <footer>
+      <p>made with <button id="secretHeart" aria-label="a tiny heart">♥</button> &amp; far too many late nights</p>
+      <p class="tiny">hrushithaa.com · yours, always</p>
+    </footer>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="paper">
+      <button class="close" aria-label="Close">×</button>
+      <p class="eyebrow" id="modalEyebrow"></p>
+      <h3 class="script" id="modalTitle"></h3>
+      <p class="letter-body" id="modalBody"></p>
+      <p class="sign script" id="modalSign"></p>
+    </div>
+  </div>
+
+  <div id="fx"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
