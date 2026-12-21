@@ -8,11 +8,7 @@ export const CONFIG = {
   from: "Akhil",
 
   // ── The heart lock ──
-  // Stored as a salted SHA-256 hash so the code isn't readable in the source.
-  // To change the code, run:
-  //   node -e "console.log(require('crypto').createHash('sha256').update('hrushithaa-love:NEWCODE').digest('hex'))"
-  // and paste the result below (replace NEWCODE with your 4 digits).
-  passcodeHash: "c9347bef48b569d6cff88e8e99f111125cba954d2f9129c209280639bf1dd15c",
+  passcode: "0531",
   passcodeLength: 4,
   lockHint: "Something very personal is waiting inside. Only you hold the key ♥",
   // Shown (in order) after wrong guesses

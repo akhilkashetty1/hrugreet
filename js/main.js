@@ -36,17 +36,11 @@ $('#chapters').innerHTML = CONFIG.chapters.map((c) => `
   let code = '', misses = 0, busy = false;
   msg.textContent = CONFIG.lockHint;
 
-  const sha = async (s) => {
-    try {
-      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-      return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
-    } catch (e) { return null; }
-  };
   const render = () => $$('i', dots).forEach((d, i) => d.classList.toggle('on', i < code.length));
 
-  async function check() {
+  function check() {
     busy = true;
-    const ok = (await sha('hrushithaa-love:' + code)) === CONFIG.passcodeHash;
+    const ok = code === CONFIG.passcode;
     if (ok) {
       navigator.vibrate?.(40);
       $('#lock').classList.add('open');
