@@ -12,7 +12,7 @@ export const CONFIG = {
   // To change the code, run:
   //   node -e "console.log(require('crypto').createHash('sha256').update('hrushithaa-love:NEWCODE').digest('hex'))"
   // and paste the result below (replace NEWCODE with your 4 digits).
-  passcodeHash: "2aab26bca5b23ab709382c4d0fb26ee8c613aa056d34b86e64291e1404fef908",
+  passcodeHash: "c9347bef48b569d6cff88e8e99f111125cba954d2f9129c209280639bf1dd15c",
   passcodeLength: 4,
   lockHint: "Only Hrushithaa knows this one ♥",
   // Shown (in order) after wrong guesses
