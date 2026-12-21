@@ -7,6 +7,22 @@ export const CONFIG = {
   her: "Hrushithaa",
   from: "Akhil",
 
+  // ── The heart lock ──
+  // Stored as a salted SHA-256 hash so the code isn't readable in the source.
+  // To change the code, run:
+  //   node -e "console.log(require('crypto').createHash('sha256').update('hrushithaa-love:NEWCODE').digest('hex'))"
+  // and paste the result below (replace NEWCODE with your 4 digits).
+  passcodeHash: "2aab26bca5b23ab709382c4d0fb26ee8c613aa056d34b86e64291e1404fef908",
+  passcodeLength: 4,
+  lockHint: "Only Hrushithaa knows this one ♥",
+  // Shown (in order) after wrong guesses
+  lockMisses: [
+    "Hmm, this doesn't look like Hrushithaa… sorry, try again.",
+    "Sorry, my heart only opens for one person. Try again?",
+    "Nope. Hrushithaa would know this one. Try again ♥",
+    "Still not her… the lock is very loyal. One more try?",
+  ],
+
   // Wedding / big-day countdown. Leave "" to show "date coming soon".
   // Format: "2027-02-14T10:30:00+05:30"
   weddingDate: "",

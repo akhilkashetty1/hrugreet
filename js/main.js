@@ -28,6 +28,57 @@ $('#chapters').innerHTML = CONFIG.chapters.map((c) => `
     </div>
   </section>`).join('');
 
+/* ── heart lock ── */
+(() => {
+  const LEN = CONFIG.passcodeLength || 4;
+  const dots = $('#dots'), msg = $('#lockMsg');
+  dots.innerHTML = '<i></i>'.repeat(LEN);
+  let code = '', misses = 0, busy = false;
+  msg.textContent = CONFIG.lockHint;
+
+  const sha = async (s) => {
+    try {
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+      return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+    } catch (e) { return null; }
+  };
+  const render = () => $$('i', dots).forEach((d, i) => d.classList.toggle('on', i < code.length));
+
+  async function check() {
+    busy = true;
+    const ok = (await sha('hrushithaa-love:' + code)) === CONFIG.passcodeHash;
+    if (ok) {
+      navigator.vibrate?.(40);
+      $('#lock').classList.add('open');
+      msg.textContent = '';
+      document.body.classList.add('unlocked');
+      setTimeout(() => $('#lock').remove(), 1700);
+      return;
+    }
+    navigator.vibrate?.([60, 40, 60]);
+    dots.classList.add('shake');
+    const m = CONFIG.lockMisses;
+    msg.textContent = m[Math.min(misses, m.length - 1)];
+    misses++;
+    setTimeout(() => { dots.classList.remove('shake'); code = ''; render(); busy = false; }, 550);
+  }
+
+  function press(k) {
+    if (busy) return;
+    if (k === 'del') code = code.slice(0, -1);
+    else if (k === 'hint') msg.textContent = CONFIG.lockHint;
+    else if (code.length < LEN) code += k;
+    render();
+    if (code.length === LEN) check();
+  }
+  $('#pad').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) press(b.dataset.k); });
+  addEventListener('keydown', (e) => {
+    if (!$('#lock') || $('#lock').classList.contains('open')) return;
+    if (/^\d$/.test(e.key)) { press(e.key); $(`#pad [data-k="${e.key}"]`)?.classList.add('press'); setTimeout(() => $(`#pad [data-k="${e.key}"]`)?.classList.remove('press'), 120); }
+    else if (e.key === 'Backspace') press('del');
+  });
+})();
+
 /* ── boot ── */
 let scene;
 (async () => {

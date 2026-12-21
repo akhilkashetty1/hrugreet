@@ -26,6 +26,34 @@
   <canvas id="gl"></canvas>
   <div class="grain"></div>
 
+  <!-- ── The heart lock: 4 digits to get in ── -->
+  <div id="lock" role="dialog" aria-label="Enter the code">
+    <div class="lock-inner">
+      <p class="eyebrow">a little something is waiting</p>
+      <svg id="heartLock" viewBox="0 0 120 130" aria-hidden="true">
+        <defs>
+          <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff7aa6" /><stop offset="1" stop-color="#c3123f" />
+          </linearGradient>
+        </defs>
+        <path id="shackle" d="M38 58 V38 a22 22 0 0 1 44 0 V58" fill="none" stroke="#ffd6e3" stroke-width="7" stroke-linecap="round" />
+        <path d="M60 122 C 12 86, 8 52, 32 46 C 46 43, 56 50, 60 60 C 64 50, 74 43, 88 46 C 112 52, 108 86, 60 122 Z" fill="url(#hl)" />
+        <circle cx="60" cy="76" r="6" fill="#4a0a22" /><rect x="57" y="78" width="6" height="14" rx="3" fill="#4a0a22" />
+      </svg>
+      <h1 class="script lock-title">the key to my heart</h1>
+      <div class="dots" id="dots" aria-live="polite"></div>
+      <p class="lock-msg" id="lockMsg">&nbsp;</p>
+      <div class="pad" id="pad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="hint" class="aux" aria-label="Hint">?</button>
+        <button data-k="0">0</button>
+        <button data-k="del" class="aux" aria-label="Delete">⌫</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ── The gate: a wax-sealed envelope ── -->
   <div id="gate">
     <div class="gate-inner">
