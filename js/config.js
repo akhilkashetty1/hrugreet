@@ -14,7 +14,7 @@ export const CONFIG = {
   // and paste the result below (replace NEWCODE with your 4 digits).
   passcodeHash: "c9347bef48b569d6cff88e8e99f111125cba954d2f9129c209280639bf1dd15c",
   passcodeLength: 4,
-  lockHint: "Only Hrushithaa knows this one ♥",
+  lockHint: "Something very personal is waiting inside. Only you hold the key ♥",
   // Shown (in order) after wrong guesses
   lockMisses: [
     "Hmm, this doesn't look like Hrushithaa… sorry, try again.",
