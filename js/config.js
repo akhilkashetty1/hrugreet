@@ -19,6 +19,76 @@ export const CONFIG = {
     "Still not her… the lock is very loyal. One more try?",
   ],
 
+  // ── Surprises on the lock screen ──
+  // Every visit, and every tap, picks a random surprise with a random line. Nothing repeats until a few others have had a turn.
+  // \n starts a new line. {n} is how many times she has opened the site today.
+  // Use { t: "…", min: 3 } to show a line only from the 3rd visit of the day, or { t: "…", night: true } for late nights only.
+  fun: {
+    beard: false, // true draws Akhil with the trimmed beard
+
+    // The very first thing she sees, once. After that it joins the other board lines.
+    first: "ide aithu nimduu anyways i came all the way to see you\nlove youuu !!!",
+
+    // Akhil walks in and holds up a board
+    board: [
+      "ide aithu nimduu anyways i came all the way to see you\nlove youuu !!!",
+      { t: "Visit no. {n} today da.\nYour textbook is getting jealous", min: 3 },
+      { t: "{n} times today?!\nIf this was attendance, you'd have 100%", min: 4 },
+      "Your syllabus: 10 chapters.\nMy syllabus: only you",
+      "Are you a tough question?\nBecause I can't get you out of my head",
+      "You + me = the only sum\nI never get wrong",
+      "Oota aytha?\nFirst food, then books, then me",
+      { t: "Still awake da?\nSleep. I'll come in your dream, no exam there", night: true },
+    ],
+    // A paper plane pulls a banner across the top
+    plane: [
+      "Breaking news: she opened it AGAIN ♥",
+      "This is your captain speaking: please return to your books, cutie",
+      "Special delivery: one flying kiss, no signature needed",
+      "Air Akhil, now boarding: all my love",
+    ],
+    // A shop sign drops from the top on ropes
+    sign: [
+      "CLOSED for studying\nOPEN for kisses",
+      "Caught you!\nHogi odko ♥",
+      "Offer of the day:\n1 chapter = 1 kiss",
+      "Beware of boyfriend.\nHe misses you",
+    ],
+    // Akhil leans in from the side of the screen
+    peek: [
+      "Psst… are you really studying?",
+      "Just checking.\nYep, still the cutest",
+      "Don't mind me.\nOnly here to stare",
+    ],
+    // Akhil hangs upside down from the top
+    hang: [
+      "You turn my world upside down",
+      "I've fallen for you.\nLiterally. Send help",
+      "Reading this is\nyour exercise for today",
+    ],
+    // Akhil floats down under a big heart balloon (keep these very short)
+    balloon: ["You lift me up", "Falling for you, slowly", "Just floating by to say hi"],
+    // A row of tiny Akhils, one word each
+    parade: [
+      "You will rock this exam ♥",
+      "Go study then call me",
+      "We all love you too much",
+    ],
+    // A pretend phone notification: [title, text]
+    ping: [
+      ["Akhil's heart", "You have 1 missed you ♥"],
+      ["Storage almost full", "99% of my brain is you. Delete? Never."],
+      ["Low battery", "Akhil needs 1 hug to recharge"],
+      ["Study reminder", "One hour of books, then open this again. I'll wait."],
+      ["Weather today", "100% chance of me thinking about you"],
+    ],
+    // A giant Akhil rises from the bottom
+    giant: ["BOO!\nOkay, back to books now", "My love for you,\nactual size", "I'm a big fan of yours"],
+
+    wrong: ["0 out of 4 marks.\nPlease don't do this in the exam", "Wrong answer da!\nBut full marks for cuteness"],
+    right: "Full marks!\nCome in ♥",
+  },
+
   // Wedding / big-day countdown. Leave "" to show "date coming soon".
   // Format: "2027-02-14T10:30:00+05:30"
   weddingDate: "",

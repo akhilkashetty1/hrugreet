@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { LoveScene } from './scene.js';
 import { Music } from './music.js';
+import { visit } from './visitor.js';
 
 history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -35,6 +36,7 @@ $('#chapters').innerHTML = CONFIG.chapters.map((c) => `
   dots.innerHTML = '<i></i>'.repeat(LEN);
   let code = '', misses = 0, busy = false;
   msg.textContent = CONFIG.lockHint;
+  const visitor = visit($('#lock'), CONFIG.fun, { onTap: (e) => burstHearts(e.clientX, e.clientY, 8) });
 
   const render = () => $$('i', dots).forEach((d, i) => d.classList.toggle('on', i < code.length));
 
@@ -45,8 +47,9 @@ $('#chapters').innerHTML = CONFIG.chapters.map((c) => `
       navigator.vibrate?.(40);
       $('#lock').classList.add('open');
       msg.textContent = '';
+      visitor?.right();
       document.body.classList.add('unlocked');
-      setTimeout(() => $('#lock').remove(), 1700);
+      setTimeout(() => { visitor?.leave(); $('#lock').remove(); }, 1700);
       return;
     }
     navigator.vibrate?.([60, 40, 60]);
@@ -54,11 +57,13 @@ $('#chapters').innerHTML = CONFIG.chapters.map((c) => `
     const m = CONFIG.lockMisses;
     msg.textContent = m[Math.min(misses, m.length - 1)];
     misses++;
+    visitor?.wrong();
     setTimeout(() => { dots.classList.remove('shake'); code = ''; render(); busy = false; }, 550);
   }
 
   function press(k) {
     if (busy) return;
+    visitor?.typing();
     if (k === 'del') code = code.slice(0, -1);
     else if (k === 'hint') msg.textContent = CONFIG.lockHint;
     else if (code.length < LEN) code += k;
