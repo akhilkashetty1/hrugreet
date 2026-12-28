@@ -1,7 +1,7 @@
-import { CONFIG } from './config.js';
-import { LoveScene } from './scene.js';
-import { Music } from './music.js';
-import { visit } from './visitor.js';
+import { CONFIG } from './config.js?v=2';
+import { LoveScene } from './scene.js?v=2';
+import { Music } from './music.js?v=2';
+import { visit } from './visitor.js?v=2';
 
 history.scrollRestoration = 'manual';
 scrollTo(0, 0);
